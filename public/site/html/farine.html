@@ -113,6 +113,11 @@
   }
   .cta:hover{ transform:translateY(-2px); background:var(--caramel-deep); box-shadow: 0 8px 20px rgba(154,95,42,.35); }
   .menu-toggle{ display:none; font-size:22px; color:var(--walnut); }
+  /* Over the dark hero photo (before scrolling) the nav needs light text */
+  .nav:not(.scrolled) .brand,
+  .nav:not(.scrolled) .menu-toggle{ color:var(--flour); }
+  .nav:not(.scrolled) .nav-links a{ color:rgba(255,248,235,.88); }
+  .nav:not(.scrolled) .nav-links a:hover{ color:#fff; }
 
   /* HERO */
   .hero{
@@ -551,13 +556,13 @@
   </nav>
   <!-- HERO -->
   <header class="hero" id="top">
-   <div class="hero-bg" id="heroBg" style="transform: translateY(255.85px) scale(1.05);">
+   <div class="hero-bg" id="heroBg">
    </div>
    <div class="hero-vignette">
    </div>
    <canvas height="888" id="flourCanvas" style="width: 1905px; height: 888px;" width="1905">
    </canvas>
-   <div class="hero-content" id="heroContent" style="transform: translateY(131.58px); opacity: 0;">
+   <div class="hero-content" id="heroContent">
     <span class="hero-eyebrow">
      Bakery &amp; Patisserie · Est. 2019
     </span>
