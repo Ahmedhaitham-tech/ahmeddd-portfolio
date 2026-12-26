@@ -56,16 +56,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 em{font-style:italic}
 
 /* ---------- intro ---------- */
-.intro{display:none;position:fixed;inset:0;z-index:100;background:var(--ink);align-items:center;justify-content:center;flex-direction:column;gap:18px;transition:transform .9s var(--ease),opacity .4s .5s}
+.intro{display:none;position:fixed;inset:0;z-index:100;background:var(--ink);align-items:center;justify-content:center;flex-direction:column;gap:20px;transition:transform .9s var(--ease),opacity .4s .5s}
 .intro-on .intro{display:flex}
 .intro.done{transform:translateY(-100%);opacity:0;pointer-events:none}
-.intro .name{font-family:var(--serif);font-size:clamp(44px,9vw,120px);line-height:1;overflow:hidden}
-.intro .name span{display:inline-block;transform:translateY(105%);animation:rise .9s var(--ease) .15s forwards}
-.intro .rule{width:min(240px,50vw);height:1px;background:var(--brass);transform:scaleX(0);transform-origin:left;animation:grow 1s var(--ease) .5s forwards}
-.intro .role{opacity:0;animation:fade .6s ease .9s forwards}
+.intro{background:radial-gradient(ellipse at 50% 42%,#1d1812 0%,var(--ink) 70%)}
+.intro .arch{width:clamp(150px,22vw,230px);aspect-ratio:3/4;border-radius:999px 999px 14px 14px;overflow:hidden;border:1px solid var(--line-strong);padding:6px;background:var(--ink-2);opacity:0;transform:translateY(18px);animation:arch 1.6s var(--ease) .1s forwards}
+.intro .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:999px 999px 8px 8px;filter:grayscale(1) sepia(.2) contrast(1.1) brightness(.95);transform:scale(2.15);transform-origin:50% 36%;animation:settle 3.8s ease-out forwards}
+.intro .name{font-family:var(--serif);font-size:clamp(40px,7vw,88px);line-height:1;overflow:hidden}
+.intro .name span{display:inline-block;transform:translateY(105%);animation:rise .9s var(--ease) .9s forwards}
+.intro .rule{width:min(240px,50vw);height:1px;background:var(--brass);transform:scaleX(0);transform-origin:left;animation:grow 1s var(--ease) 1.3s forwards}
+.intro .role{opacity:0;animation:fade .8s ease 1.8s forwards}
 .intro .skip{position:absolute;right:var(--pad);bottom:28px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px 0;border-bottom:1px solid var(--line-strong)}
 .intro .skip:hover{color:var(--bone)}
 @keyframes rise{to{transform:none}}
+@keyframes arch{to{opacity:1;transform:none}}
+@keyframes settle{to{transform:scale(1.85)}}
 @keyframes grow{to{transform:none}}
 @keyframes fade{to{opacity:1}}
 
@@ -142,8 +147,9 @@ section{padding:clamp(80px,13vw,168px) 0 0}
 /* ---------- about ---------- */
 .about-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start}
 .portrait{grid-column:1/span 4}
-.portrait .frame{aspect-ratio:3/4;overflow:hidden;border:1px solid var(--line);background:var(--ink-2)}
-.portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(.15) contrast(1.02)}
+.portrait .frame{position:relative;aspect-ratio:3/4;overflow:hidden;border:1px solid var(--line);background:var(--ink-2)}
+.portrait .frame::after{content:"";position:absolute;inset:12px;border:1px solid rgba(201,164,92,.55);pointer-events:none}
+.portrait img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.18) contrast(1.1) brightness(.95);transform:scale(1.7);transform-origin:50% 65%}
 .portrait figcaption{margin-top:12px}
 .about-body{grid-column:6/span 7}
 .about-body .lead{font-family:var(--serif);font-size:clamp(28px,3.4vw,50px);line-height:1.1;letter-spacing:-.01em;margin-bottom:36px}
@@ -308,6 +314,7 @@ footer{margin-top:clamp(80px,13vw,168px);border-top:1px solid var(--line);paddin
 <body>
 
 <div class="intro" id="intro" aria-hidden="true">
+  <div class="arch"><img src="images/ahmed-portrait.jpg" width="960" height="1280" alt=""></div>
   <div class="name"><span>Ahmed Haitham</span></div>
   <div class="rule"></div>
   <div class="role mono">Web designer &amp; frontend developer</div>
@@ -631,8 +638,8 @@ footer{margin-top:clamp(80px,13vw,168px);border-top:1px solid var(--line);paddin
   }
   if(root.classList.contains('intro-on')){
     document.getElementById('introSkip').addEventListener('click',endIntro);
-    setTimeout(endIntro,2300);
-    setTimeout(endIntro,5000); // failsafe
+    setTimeout(endIntro,4200);
+    setTimeout(endIntro,6500); // failsafe
   } else { startHero(); }
 
   // ----- header border on scroll + active link -----
